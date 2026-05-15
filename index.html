@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mr.Duan | 顶级男模封面</title>
+  <style>
+    :root {
+      --ink: #151515;
+      --muted: #6e6a64;
+      --paper: #f7f3ec;
+      --ivory: #fffaf2;
+      --rust: #a55232;
+      --moss: #52604b;
+      --steel: #29333d;
+      --line: rgba(21, 21, 21, 0.14);
+      --shadow: 0 22px 50px rgba(26, 25, 23, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-shell {
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 24px;
+      padding: 18px clamp(18px, 4vw, 56px);
+      color: #fff;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.58), rgba(0, 0, 0, 0));
+    }
+
+    .brand {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 999px;
+      background: rgba(18, 18, 18, 0.24);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav a {
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.82);
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .nav a:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    .availability {
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .availability::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #b6dd8b;
+      box-shadow: 0 0 0 6px rgba(182, 221, 139, 0.16);
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      align-items: end;
+      padding: 112px clamp(20px, 5vw, 72px) 54px;
+      color: #fff;
+      background:
+        linear-gradient(90deg, rgba(8, 8, 8, 0.9) 0%, rgba(8, 8, 8, 0.58) 38%, rgba(8, 8, 8, 0.08) 100%),
+        linear-gradient(0deg, rgba(8, 8, 8, 0.78), rgba(8, 8, 8, 0.18) 42%, rgba(8, 8, 8, 0.06)),
+        url("assets/cover-model.jpg") center 42% / cover;
+    }
+
+    .hero-inner {
+      width: min(1180px, 100%);
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(320px, 0.78fr);
+      gap: clamp(24px, 5vw, 62px);
+      align-items: end;
+    }
+
+    .hero-main {
+      position: relative;
+      z-index: 2;
+    }
+
+    .cover-feature {
+      position: relative;
+      min-height: min(76vh, 760px);
+      margin: 0;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 8px;
+      background: #111;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+    }
+
+    .cover-feature img {
+      object-position: center 44%;
+      transform: scale(1.22);
+      filter: contrast(1.04) saturate(0.94);
+    }
+
+    .cover-feature figcaption {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      display: grid;
+      gap: 4px;
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.54);
+      backdrop-filter: blur(12px);
+    }
+
+    .cover-feature strong {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(28px, 3vw, 44px);
+      line-height: 0.95;
+      font-weight: 500;
+    }
+
+    .cover-feature span {
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      font-size: 13px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.76);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 42px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.56);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 860px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(54px, 10.4vw, 146px);
+      line-height: 0.86;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 540px;
+      margin: 24px 0 0;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: clamp(16px, 1.5vw, 20px);
+    }
+
+    .hero-label {
+      display: grid;
+      gap: 4px;
+      width: fit-content;
+      margin-top: 22px;
+      padding: 14px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.54);
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.58);
+      color: #fff;
+      font-size: clamp(22px, 3vw, 42px);
+      line-height: 1;
+      font-weight: 900;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.34);
+    }
+
+    .hero-label span {
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 180ms ease, background 180ms ease, border 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button.primary {
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .button.ghost {
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.36);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .stats-panel {
+      align-self: end;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(20px);
+      box-shadow: var(--shadow);
+    }
+
+    .model-info {
+      padding: 24px clamp(20px, 5vw, 72px);
+      background: #101010;
+    }
+
+    .model-info .stats-panel {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-color: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.12);
+      box-shadow: none;
+    }
+
+    .stat {
+      min-height: 92px;
+      padding: 18px;
+      background: rgba(14, 14, 14, 0.38);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: clamp(24px, 3vw, 38px);
+      line-height: 1;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 500;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 8px;
+      color: rgba(255, 255, 255, 0.68);
+      font-size: 13px;
+    }
+
+    .section {
+      padding: clamp(56px, 8vw, 112px) clamp(20px, 5vw, 72px);
+    }
+
+    .section.alt {
+      background: var(--ivory);
+    }
+
+    .section-head {
+      width: min(1180px, 100%);
+      margin: 0 auto 34px;
+      display: grid;
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: clamp(24px, 5vw, 76px);
+      align-items: end;
+    }
+
+    .section-kicker {
+      margin: 0 0 12px;
+      color: var(--rust);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(36px, 5vw, 76px);
+      line-height: 0.95;
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    .section-intro {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 680px;
+    }
+
+    .portfolio {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .filter {
+      min-height: 38px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.44);
+      color: var(--muted);
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .filter.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+
+    .shot {
+      position: relative;
+      min-height: 340px;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #ddd;
+      isolation: isolate;
+    }
+
+    .shot img {
+      object-position: center 35%;
+    }
+
+    .shot:nth-child(1),
+    .shot:nth-child(5) {
+      grid-column: span 5;
+      min-height: 620px;
+    }
+
+    .shot:nth-child(2),
+    .shot:nth-child(3),
+    .shot:nth-child(4),
+    .shot:nth-child(6) {
+      grid-column: span 7;
+    }
+
+    .shot:nth-child(3),
+    .shot:nth-child(4) {
+      grid-column: span 3;
+    }
+
+    .shot::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 50%;
+      background: linear-gradient(0deg, rgba(0, 0, 0, 0.68), transparent);
+      z-index: 1;
+    }
+
+    .shot-meta {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 16px;
+      z-index: 2;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+      color: #fff;
+    }
+
+    .model-callout {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      z-index: 2;
+      max-width: calc(100% - 36px);
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.52);
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.62);
+      color: #fff;
+      font-size: clamp(18px, 2vw, 28px);
+      line-height: 1.08;
+      font-weight: 900;
+      backdrop-filter: blur(12px);
+      white-space: normal;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .model-callout span {
+      display: block;
+      margin-top: 6px;
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 13px;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .shot-meta strong {
+      display: block;
+      font-size: 18px;
+    }
+
+    .shot-meta span {
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 13px;
+    }
+
+    .tag {
+      flex: none;
+      padding: 6px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      border-radius: 999px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .profile-wrap {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: clamp(24px, 5vw, 72px);
+      align-items: center;
+    }
+
+    .profile-photo {
+      min-height: 620px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .profile-photo img,
+    .booking-media img {
+      object-position: center 38%;
+    }
+
+    .bio {
+      display: grid;
+      gap: 24px;
+    }
+
+    .bio p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .measurements {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .measure {
+      min-height: 92px;
+      padding: 16px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.34);
+    }
+
+    .measure b {
+      display: block;
+      font-size: 25px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 500;
+    }
+
+    .measure span {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .runway {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .runway-item {
+      min-height: 250px;
+      padding: 22px;
+      border-left: 1px solid var(--line);
+      background: rgba(255, 250, 242, 0.7);
+    }
+
+    .runway-item b {
+      display: block;
+      margin-bottom: 46px;
+      color: var(--rust);
+      font-size: 13px;
+    }
+
+    .runway-item strong {
+      display: block;
+      max-width: 270px;
+      font-size: 24px;
+      line-height: 1.12;
+    }
+
+    .runway-item span {
+      display: block;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .booking {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      min-height: 660px;
+      background: var(--steel);
+      color: #fff;
+    }
+
+    .booking-media {
+      min-height: 420px;
+    }
+
+    .booking-content {
+      padding: clamp(42px, 7vw, 96px);
+      display: grid;
+      align-content: center;
+    }
+
+    .booking-content p {
+      max-width: 560px;
+      margin: 18px 0 30px;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 17px;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      max-width: 760px;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: rgba(255, 255, 255, 0.68);
+      font-size: 13px;
+    }
+
+    label.full {
+      grid-column: 1 / -1;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      padding: 12px 13px;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+      font: inherit;
+      outline: none;
+    }
+
+    select option {
+      color: var(--ink);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: rgba(255, 255, 255, 0.62);
+    }
+
+    .submit-row {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .submit-row .button {
+      border: 0;
+    }
+
+    .form-note {
+      color: rgba(255, 255, 255, 0.58);
+      font-size: 13px;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 26px clamp(20px, 5vw, 72px);
+      background: #101010;
+      color: rgba(255, 255, 255, 0.72);
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .topbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .nav {
+        display: none;
+      }
+
+      .hero {
+        min-height: 86vh;
+      }
+
+      .hero-inner,
+      .section-head,
+      .profile-wrap,
+      .booking {
+        grid-template-columns: 1fr;
+      }
+
+      .cover-feature {
+        order: -1;
+        min-height: 650px;
+      }
+
+      .stats-panel {
+        max-width: 560px;
+      }
+
+      .shot,
+      .shot:nth-child(1),
+      .shot:nth-child(2),
+      .shot:nth-child(3),
+      .shot:nth-child(4),
+      .shot:nth-child(5),
+      .shot:nth-child(6) {
+        grid-column: 1 / -1;
+        min-height: 430px;
+      }
+
+      .profile-photo {
+        min-height: 520px;
+      }
+
+      .runway {
+        grid-template-columns: 1fr;
+      }
+
+      .booking-media {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        padding: 16px 18px;
+      }
+
+      .availability {
+        font-size: 12px;
+      }
+
+      .hero {
+        padding: 96px 18px 34px;
+        background-position: 56% center;
+      }
+
+      .stats-panel,
+      .model-info .stats-panel,
+      .measurements,
+      form {
+        grid-template-columns: 1fr;
+      }
+
+      .cover-feature {
+        min-height: min(82vh, 680px);
+      }
+
+      .section {
+        padding: 54px 18px;
+      }
+
+      .shot,
+      .shot:nth-child(1),
+      .shot:nth-child(2),
+      .shot:nth-child(3),
+      .shot:nth-child(4),
+      .shot:nth-child(5),
+      .shot:nth-child(6) {
+        min-height: 360px;
+      }
+
+      .profile-photo {
+        min-height: 420px;
+      }
+
+      .booking-content {
+        padding: 44px 18px;
+      }
+
+      .footer {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="回到首页">Mr.Duan</a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#portfolio">作品</a>
+        <a href="#profile">档案</a>
+        <a href="#shows">履历</a>
+        <a href="#booking">预约</a>
+      </nav>
+      <span class="availability">国际封面形象</span>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-label="男模首页">
+        <div class="hero-inner">
+          <div class="hero-main">
+            <p class="eyebrow">Top Model / Bund Cover / Black Suit</p>
+            <h1>Mr.Duan<br>TOP MODEL</h1>
+            <p class="hero-copy">以上海外滩天际线为背景，黑色西装与墨镜塑造出冷峻、克制、国际化的顶级男模封面气场。</p>
+            <div class="hero-label">顶级公关男模 · 18mm+++<span>热门档期需提前一个月预约</span></div>
+            <div class="hero-actions">
+              <a class="button primary" href="#portfolio">查看作品</a>
+              <a class="button ghost" href="#booking">预约档期</a>
+            </div>
+          </div>
+
+          <figure class="cover-feature" aria-label="Mr.Duan 置顶封面展示">
+            <img src="assets/cover-model.jpg" alt="Mr.Duan 顶级公关男模封面展示">
+            <figcaption>
+              <strong>Mr.Duan</strong>
+              <span>置顶推荐 · 顶级公关男模 · 18mm+++ · 提前一个月预约</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="model-info" aria-label="模特核心信息">
+        <aside class="stats-panel">
+          <div class="stat">
+            <strong>封面</strong>
+            <span>Cover Presence</span>
+          </div>
+          <div class="stat">
+            <strong>高定</strong>
+            <span>Luxury Styling</span>
+          </div>
+          <div class="stat">
+            <strong>外滩</strong>
+            <span>Shanghai Landmark</span>
+          </div>
+          <div class="stat">
+            <strong>黑装</strong>
+            <span>Signature Look</span>
+          </div>
+        </aside>
+      </section>
+
+      <section id="portfolio" class="section">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Selected Work</p>
+            <h2>作品<br>档案</h2>
+          </div>
+          <p class="section-intro">以本人照片作为核心视觉，搭配国际男模语境的大片、走秀与商业广告模块，让页面整体更像高端经纪公司展示页。</p>
+        </div>
+
+        <div class="portfolio">
+          <div class="filters" aria-label="作品筛选">
+            <button class="filter active" type="button" data-filter="all">全部</button>
+            <button class="filter" type="button" data-filter="editorial">杂志</button>
+            <button class="filter" type="button" data-filter="runway">走秀</button>
+            <button class="filter" type="button" data-filter="campaign">广告</button>
+          </div>
+
+          <div class="grid">
+            <article class="shot" data-category="editorial">
+              <img src="assets/cover-model.jpg" alt="黑色西装男模外滩封面照">
+              <div class="model-callout">顶级公关男模 · 18mm+++<span>提前一个月预约</span></div>
+              <div class="shot-meta">
+                <div>
+                  <strong>Bund Cover</strong>
+                  <span>封面大片 / 上海</span>
+                </div>
+                <span class="tag">Editorial</span>
+              </div>
+            </article>
+
+            <article class="shot" data-category="campaign">
+              <img src="assets/profile-model.jpg" alt="墨镜男模水岸高定造型">
+              <div class="model-callout">顶级公关男模 · 18mm+++<span>提前一个月预约</span></div>
+              <div class="shot-meta">
+                <div>
+                  <strong>Luxury Black</strong>
+                  <span>品牌广告 / 威尼斯</span>
+                </div>
+                <span class="tag">Campaign</span>
+              </div>
+            </article>
+
+            <article class="shot" data-category="runway">
+              <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=900&q=84" alt="男模正装造型">
+              <div class="shot-meta">
+                <div>
+                  <strong>Clean Suiting</strong>
+                  <span>走秀造型 / 米兰</span>
+                </div>
+                <span class="tag">Runway</span>
+              </div>
+            </article>
+
+            <article class="shot" data-category="editorial">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=84" alt="男模近景肖像">
+              <div class="shot-meta">
+                <div>
+                  <strong>Natural Light</strong>
+                  <span>肖像拍摄 / 杭州</span>
+                </div>
+                <span class="tag">Editorial</span>
+              </div>
+            </article>
+
+            <article class="shot" data-category="campaign">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1100&q=84" alt="男模城市背景肖像">
+              <div class="shot-meta">
+                <div>
+                  <strong>City Grooming</strong>
+                  <span>香氛广告 / 深圳</span>
+                </div>
+                <span class="tag">Campaign</span>
+              </div>
+            </article>
+
+            <article class="shot" data-category="runway">
+              <img src="https://images.unsplash.com/photo-1504257432389-52343af06ae3?auto=format&fit=crop&w=1300&q=84" alt="男模街头时装造型">
+              <div class="shot-meta">
+                <div>
+                  <strong>Street Casting</strong>
+                  <span>成衣预览 / 成都</span>
+                </div>
+                <span class="tag">Runway</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="profile" class="section alt">
+        <div class="profile-wrap">
+          <div class="profile-photo">
+            <img src="assets/profile-model.jpg" alt="顶级男模墨镜黑装形象">
+          </div>
+          <div class="bio">
+            <div>
+              <p class="section-kicker">Profile</p>
+              <h2>Mr.Duan<br>顶级男模感</h2>
+            </div>
+            <p>人物本身的黑色造型、墨镜和城市水岸背景已经具备高级时装大片的基础气质。页面将其包装为冷峻、成熟、具备国际感的男模形象，适合高定成衣、香氛、腕表与生活方式品牌视觉。</p>
+            <div class="measurements" aria-label="详细尺码">
+              <div class="measure">
+                <b>高级</b>
+                <span>Fashion Aura</span>
+              </div>
+              <div class="measure">
+                <b>冷峻</b>
+                <span>Camera Mood</span>
+              </div>
+              <div class="measure">
+                <b>黑装</b>
+                <span>Signature Styling</span>
+              </div>
+              <div class="measure">
+                <b>外滩</b>
+                <span>Cover Location</span>
+              </div>
+              <div class="measure">
+                <b>墨镜</b>
+                <span>Icon Detail</span>
+              </div>
+              <div class="measure">
+                <b>国际</b>
+                <span>Brand Fit</span>
+              </div>
+            </div>
+            <a class="button primary" href="#booking">发送项目需求</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="shows" class="section">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Recent Bookings</p>
+            <h2>近期<br>履历</h2>
+          </div>
+          <p class="section-intro">将真实照片延展为顶级男模履历叙事，强化“可登封面、可拍广告、可走高定”的视觉定位。</p>
+        </div>
+        <div class="runway">
+          <article class="runway-item">
+            <b>01</b>
+            <strong>外滩城市封面大片主视觉</strong>
+            <span>Cover story / Shanghai landmark</span>
+          </article>
+          <article class="runway-item">
+            <b>02</b>
+            <strong>黑色高定男装广告形象</strong>
+            <span>Campaign shoot / Fragrance & grooming</span>
+          </article>
+          <article class="runway-item">
+            <b>03</b>
+            <strong>国际生活方式杂志人物专题</strong>
+            <span>Editorial story / Print and digital</span>
+          </article>
+        </div>
+      </section>
+
+      <section id="booking" class="booking">
+        <div class="booking-media">
+          <img src="assets/cover-model.jpg" alt="男模封面预约形象">
+        </div>
+        <div class="booking-content">
+          <p class="section-kicker">Booking</p>
+          <h2>预约<br>档期</h2>
+          <p>适用于封面包装、商业拍摄、品牌 Lookbook、视频短片与人物形象页。热门档期需提前一个月预约，提交后可继续替换为真实预约接口。</p>
+          <form id="bookingForm">
+            <label>
+              姓名 / 品牌
+              <input type="text" name="name" placeholder="例如：Atelier Studio">
+            </label>
+            <label>
+              联系方式
+              <input type="text" name="contact" placeholder="邮箱或微信">
+            </label>
+            <label>
+              项目类型
+              <select name="type">
+                <option>品牌广告</option>
+                <option>杂志社论</option>
+                <option>走秀 / 试装</option>
+                <option>视频拍摄</option>
+              </select>
+            </label>
+            <label>
+              拍摄城市
+              <input type="text" name="city" placeholder="上海 / 北京 / 其他">
+            </label>
+            <label class="full">
+              项目说明
+              <textarea name="brief" placeholder="档期、预算、风格方向或参考链接"></textarea>
+            </label>
+            <div class="submit-row">
+              <button class="button primary" type="submit">提交需求</button>
+              <span class="form-note" id="formNote">也可将完整 brief 发送至 booking@luochen.studio</span>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>© 2026 Mr.Duan Top Model Cover Portfolio</span>
+      <div class="footer-links">
+        <a href="#portfolio">Portfolio</a>
+        <a href="#profile">Measurements</a>
+        <a href="#booking">Booking</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const filters = document.querySelectorAll(".filter");
+    const shots = document.querySelectorAll(".shot");
+
+    filters.forEach((filter) => {
+      filter.addEventListener("click", () => {
+        const category = filter.dataset.filter;
+        filters.forEach((item) => item.classList.remove("active"));
+        filter.classList.add("active");
+
+        shots.forEach((shot) => {
+          const visible = category === "all" || shot.dataset.category === category;
+          shot.style.display = visible ? "" : "none";
+        });
+      });
+    });
+
+    document.querySelector("#bookingForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      document.querySelector("#formNote").textContent = "已记录需求。正式项目可替换为真实表单接口。";
+    });
+  </script>
+</body>
+</html>
